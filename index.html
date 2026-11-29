@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ivctech</title>
+<meta name="description" content="Aplicativos da ivctech: Faltec e PromptGerador.">
+<link rel="icon" href="data:,">
+<style>
+:root{--accent:#D97757;--accent-strong:#A94E2F;--bg:#FAF9F5;--surface:#FFFFFF;--text:#1F1E1C;--text-soft:#6B6862;--border:#E6E3DA;--header:#262521;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;min-height:100vh;display:flex;flex-direction:column;overflow-wrap:anywhere}
+a{color:var(--accent-strong);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.topo{background:var(--header);padding:14px 20px}
+.marca{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:17px;letter-spacing:-.2px}
+.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent-strong));display:grid;place-items:center;font-weight:800;font-size:18px}
+.marca b{color:var(--accent)}
+main{width:100%;max-width:760px;margin:0 auto;padding:40px 20px 48px;flex:1}
+h1{font-size:32px;line-height:1.2;letter-spacing:-.8px}
+p{margin-top:10px}
+.lead{font-size:17px;color:var(--text-soft);max-width:560px}
+.cards{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:28px}
+.cards li{display:flex}
+.card{display:flex;flex-direction:column;gap:6px;width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;color:var(--text);text-decoration:none}
+.card:hover{border-color:var(--accent-strong)}
+.card:focus-visible{border-radius:var(--radius)}
+.card strong{font-size:17px;line-height:1.35;color:var(--accent-strong)}
+.card span{color:var(--text-soft)}
+footer{border-top:1px solid var(--border);padding:18px 20px;color:var(--text-soft);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="/"><span class="logo" aria-hidden="true">i</span><span>ivc<b>tech</b></span></a>
+</header>
+
+<main>
+<h1>ivctech</h1>
+<p class="lead">Aplicativos para transformar conteúdo em documento de trabalho e ideias em prompts.</p>
+
+<ul class="cards">
+  <li><a class="card" href="/faltec/"><strong>Faltec</strong><span>Transforma vídeo, carrossel e áudio em texto e em documento de trabalho.</span></a></li>
+  <li><a class="card" href="https://promptgerador.ivctech.com.br/"><strong>PromptGerador</strong><span>Transforme qualquer ideia em um prompt profissional em segundos.</span></a></li>
+</ul>
+</main>
+
+<footer>ivctech · <a href="/privacidade/">Política de Privacidade</a></footer>
+</body>
+</html>
