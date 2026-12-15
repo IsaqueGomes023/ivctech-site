@@ -13,7 +13,7 @@
 body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;min-height:100vh;display:flex;flex-direction:column;overflow-wrap:anywhere}
 a{color:var(--accent-strong);text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
-a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
 .topo{background:var(--header);padding:14px 20px}
 .marca{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:17px;letter-spacing:-.2px}
 .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent-strong));display:grid;place-items:center;font-weight:800;font-size:18px}
@@ -29,21 +29,6 @@ p{margin-top:10px}
 .gsi:hover{background:#F8F9FA;box-shadow:0 1px 2px rgba(60,64,67,.3),0 1px 3px 1px rgba(60,64,67,.15)}
 .gsi svg{width:20px;height:20px;flex:none}
 .nota{color:var(--text-soft);font-size:14px;margin-top:14px}
-.pedido{margin-top:8px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
-.pedido h2{margin-top:0}
-label{display:block;font-weight:600;margin-top:14px}
-.dica{display:block;font-weight:400;color:var(--text-soft);font-size:13px}
-input,textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;font:inherit;color:var(--text);background:#fff;border:1px solid var(--border);border-radius:9px}
-textarea{min-height:96px;resize:vertical}
-input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--erro)}
-.erro-campo{display:block;color:var(--erro);font-size:13px;min-height:1em;margin-top:4px}
-.escondido{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.btn{display:inline-block;margin-top:18px;background:var(--accent-strong);color:#fff;border:0;padding:12px 28px;border-radius:11px;font:inherit;font-weight:600;font-size:16px;cursor:pointer}
-.btn:hover{background:#8C3F25}
-.btn:disabled{opacity:.6;cursor:wait}
-.estado{margin-top:14px;font-size:14px}
-.estado.ok{padding:10px 14px;border-radius:9px;background:var(--ok-bg);color:var(--ok)}
-.estado.erro{padding:10px 14px;border-radius:9px;background:var(--erro-bg);color:var(--erro)}
 footer{border-top:1px solid var(--border);padding:18px 20px;color:var(--text-soft);font-size:13px;text-align:center}
 </style>
 </head>
@@ -53,7 +38,7 @@ footer{border-top:1px solid var(--border);padding:18px 20px;color:var(--text-sof
 </header>
 
 <main>
-<p id="negado" class="negado" role="alert" hidden>Você ainda não tem acesso. Peça 24 h.</p>
+<p id="negado" class="negado" role="alert" hidden>Você ainda não tem acesso. Entre com o Google e peça na tela seguinte.</p>
 <h1>Dash 2027</h1>
 <p class="lead">O andamento dos projetos da ivctech num painel só, atualizado ao longo do dia.</p>
 
@@ -61,30 +46,7 @@ footer{border-top:1px solid var(--border);padding:18px 20px;color:var(--text-sof
   <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
   <span>Fazer login com o Google</span>
 </a>
-<p class="nota">Acesso só para pessoas liberadas. Ainda não tem? <a id="abrir-pedido" href="#pedido" aria-controls="pedido" aria-expanded="false">Pedir acesso de 24 h</a></p>
-
-<section id="pedido" class="pedido" hidden>
-  <h2>Pedir acesso de 24 h</h2>
-  <p class="dica">O pedido vai para quem libera o dash. Aprovado, entre pelo botão acima com a mesma conta Google.</p>
-  <form id="form-pedido" novalidate>
-    <label for="nome">Nome</label>
-    <input id="nome" name="nome" autocomplete="name" maxlength="100" required aria-describedby="erro-nome">
-    <span id="erro-nome" class="erro-campo" aria-live="polite"></span>
-
-    <label for="email">E-mail da conta Google <span class="dica">o mesmo com que você vai entrar</span></label>
-    <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="erro-email">
-    <span id="erro-email" class="erro-campo" aria-live="polite"></span>
-
-    <label for="motivo">Motivo</label>
-    <textarea id="motivo" name="motivo" maxlength="500" required aria-describedby="erro-motivo"></textarea>
-    <span id="erro-motivo" class="erro-campo" aria-live="polite"></span>
-
-    <div class="escondido" aria-hidden="true"><label for="site">Não preencha</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
-
-    <button id="enviar" class="btn" type="submit">Enviar pedido</button>
-    <p id="estado" class="estado" role="status" aria-live="polite"></p>
-  </form>
-</section>
+<p class="nota">Acesso só para pessoas liberadas. Sem acesso? Entre com o Google e peça na tela seguinte; o acesso vale o tempo que o Isaque ou a Vitória liberarem.</p>
 
 <h2>Por que o dash pede login com Google</h2>
 <p>O login só confirma o seu e-mail para liberar o acesso. O dash não pede acesso ao seu Gmail, ao seu Google Drive nem aos seus contatos. Os detalhes estão na <a href="/privacidade/">Política de Privacidade</a>.</p>
