@@ -1,0 +1,38 @@
+{
+  "id": "/faltec/",
+  "name": "Faltec",
+  "short_name": "Faltec",
+  "description": "O Faltec transforma vídeo, carrossel e áudio em texto e em documento de trabalho.",
+  "lang": "pt-BR",
+  "start_url": "/faltec/abrir/",
+  "scope": "/faltec/",
+  "display": "standalone",
+  "background_color": "#FAF9F5",
+  "theme_color": "#262521",
+  "icons": [
+    {
+      "src": "/icones/faltec/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icones/faltec/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icones/faltec/icone-cortavel-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icones/faltec/icone-cortavel-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
